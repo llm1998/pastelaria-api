@@ -1,0 +1,59 @@
+version: '3'
+services:
+  php-fpm:
+    build: 
+      context: ./docker/php-fpm
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mariadb
+    restart: always
+
+  nginx:
+    build: 
+      context: ./docker/nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - php-fpm
+    restart: always
+
+  mariadb:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD-password}
+      MARIADB_DATABASE: ${DB_DATABASE-pastelaria}
+      MARIADB_USER: ${DB_USERNAME-user}
+      MARIADB_PASSWORD: ${DB_PASSWORD-password}
+      MARIADB_AUTO_UPGRADE: 1
+      MARIADB_INITDB_SKIP_TZINFO: 1
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadbdata:/var/lib/mysql
+    restart: always
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: 
+      - "1025:1025"
+      - "8025:8025"
+    restart: always
+
+  queue-worker:
+    build: 
+      context: ./docker/php-fpm
+    working_dir: /var/www/html
+    command: php artisan queue:work --sleep=3 --tries=3 --timeout=60
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mariadb
+      - php-fpm
+    restart: always
+
+volumes:
+  mariadbdata:
