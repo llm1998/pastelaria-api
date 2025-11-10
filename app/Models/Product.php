@@ -57,6 +57,9 @@ class Product extends Model
      */
     public function customers(): HasManyThrough
     {
-        return $this->hasManyThrough(Customer::class, PurchaseOrder::class);
+        return $this->hasManyThrough(
+            Customer::class,
+            PurchaseOrder::class,
+        );
     }
 }

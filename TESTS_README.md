@@ -1,107 +1,210 @@
-# 🧪 Documentação dos Testes Unitários - Pastelaria API
+# Testes da API Pastelaria# 🧪 Documentação dos Testes Unitários - Pastelaria API
 
-Esta documentação descreve a suíte completa de testes unitários criada para a API da Pastelaria, cobrindo todos os requisitos do Back-end Challenge.
 
-## 📁 Estrutura dos Testes
 
-```
+Este projeto possui **20 testes essenciais** que cobrem os principais pontos críticos da aplicação.Esta documentação descreve a suíte completa de testes unitários criada para a API da Pastelaria, cobrindo todos os requisitos do Back-end Challenge.
+
+
+
+## Estrutura dos Testes## 📁 Estrutura dos Testes
+
+
+
+### 🔧 Testes de Feature (14 testes)```
+
 tests/
-├── Feature/                          # Testes de funcionalidades (HTTP requests)
-│   ├── CustomerControllerTest.php    # Testes do controlador de clientes
-│   ├── ProductControllerTest.php     # Testes do controlador de produtos
-│   └── PurchaseOrderControllerTest.php # Testes do controlador de pedidos
-├── Unit/                             # Testes unitários (lógica isolada)
-│   ├── ModelTest.php                 # Testes dos modelos
+
+#### CustomerController (5 testes)├── Feature/                          # Testes de funcionalidades (HTTP requests)
+
+- ✅ **Criação de cliente** - Valida dados obrigatórios e persistência│   ├── CustomerControllerTest.php    # Testes do controlador de clientes
+
+- ✅ **Validação de email duplicado** - Impede criação com email existente│   ├── ProductControllerTest.php     # Testes do controlador de produtos
+
+- ✅ **Paginação** - Testa listagem com paginação correta│   └── PurchaseOrderControllerTest.php # Testes do controlador de pedidos
+
+- ✅ **Soft delete** - Verifica exclusão lógica de clientes├── Unit/                             # Testes unitários (lógica isolada)
+
+- ✅ **Filtro de busca** - Testa funcionalidade de pesquisa│   ├── ModelTest.php                 # Testes dos modelos
+
 │   ├── ModelRelationshipsTest.php    # Testes de relacionamentos
-│   ├── PurchaseOrderEmailTest.php    # Testes do sistema de email
-│   └── SoftDeleteTest.php            # Testes de soft delete
-├── ExampleTest.php                   # Teste de exemplo
-└── TestCase.php                      # Classe base dos testes
-```
+
+#### ProductController (5 testes)│   ├── PurchaseOrderEmailTest.php    # Testes do sistema de email
+
+- ✅ **Criação de produto** - Valida dados e imagem base64 obrigatórios│   └── SoftDeleteTest.php            # Testes de soft delete
+
+- ✅ **Validação de preço** - Impede preços negativos ou zero├── ExampleTest.php                   # Teste de exemplo
+
+- ✅ **Validação de imagem** - Exige imagem base64 válida└── TestCase.php                      # Classe base dos testes
+
+- ✅ **Paginação** - Testa listagem com paginação```
+
+- ✅ **Soft delete** - Verifica exclusão lógica de produtos
 
 ## 🎯 Cobertura de Requisitos
 
-### ✅ **Validações Implementadas**
+#### PurchaseOrderController (4 testes)
 
-#### **CustomerControllerTest.php**
-- ✅ Email único entre clientes
+- ✅ **Criação de pedido** - Valida relacionamentos obrigatórios### ✅ **Validações Implementadas**
+
+- ✅ **Validação de cliente** - Impede pedidos com cliente inválido
+
+- ✅ **Relacionamentos** - Testa carregamento de customer e product#### **CustomerControllerTest.php**
+
+- ✅ **Soft delete** - Verifica exclusão lógica de pedidos- ✅ Email único entre clientes
+
 - ✅ Campos obrigatórios (nome, email)
-- ✅ Formato válido de email
+
+### 🧪 Testes Unitários (6 testes)- ✅ Formato válido de email
+
 - ✅ Validação de tamanhos máximos
-- ✅ CRUDL completo (Create, Read, Update, Delete, List)
-- ✅ Paginação e filtros
-- ✅ Soft delete
 
-#### **ProductControllerTest.php**
-- ✅ Foto obrigatória (base64)
-- ✅ Preço obrigatório e maior que zero
+#### CoreFunctionalityTest- ✅ CRUDL completo (Create, Read, Update, Delete, List)
+
+- ✅ **Relacionamentos dos modelos** - Testa associações Customer, Product, PurchaseOrder- ✅ Paginação e filtros
+
+- ✅ **Soft Delete** - Verifica funcionamento em todos os modelos- ✅ Soft delete
+
+- ✅ **Dispatch de email** - Confirma envio automático ao criar pedido
+
+- ✅ **Conteúdo do email** - Valida subject e destinatário corretos#### **ProductControllerTest.php**
+
+- ✅ **Factories dos modelos** - Testa criação via factory pattern- ✅ Foto obrigatória (base64)
+
+- ✅ **Validação e constraints** - Verifica regras de unicidade de email- ✅ Preço obrigatório e maior que zero
+
 - ✅ Validação de formato de imagem
-- ✅ CRUDL completo
-- ✅ Atualização de imagens
-- ✅ Soft delete
 
-#### **PurchaseOrderControllerTest.php**
-- ✅ Relacionamentos válidos (customer_id, product_id)
+## Executar Testes- ✅ CRUDL completo
+
+- ✅ Atualização de imagens
+
+### Todos os testes- ✅ Soft delete
+
+```bash
+
+docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit#### **PurchaseOrderControllerTest.php**
+
+```- ✅ Relacionamentos válidos (customer_id, product_id)
+
 - ✅ Disparo de email após criação
-- ✅ CRUDL completo
-- ✅ Filtros por cliente e produto
-- ✅ Soft delete
+
+### Com documentação- ✅ CRUDL completo
+
+```bash- ✅ Filtros por cliente e produto
+
+docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit --testdox- ✅ Soft delete
+
+```
 
 ### ✅ **Relacionamentos Testados**
 
-#### **ModelRelationshipsTest.php**
-- ✅ Cliente tem muitos pedidos (1:N)
-- ✅ Cliente tem muitos produtos através de pedidos (N:M via pivot)
+### Testes específicos
+
+```bash#### **ModelRelationshipsTest.php**
+
+# Apenas testes de feature- ✅ Cliente tem muitos pedidos (1:N)
+
+docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Feature- ✅ Cliente tem muitos produtos através de pedidos (N:M via pivot)
+
 - ✅ Produto tem muitos pedidos (1:N)
-- ✅ Produto tem muitos clientes através de pedidos (N:M via pivot)
-- ✅ Pedido pertence a cliente (N:1)
+
+# Apenas testes unitários- ✅ Produto tem muitos clientes através de pedidos (N:M via pivot)
+
+docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Unit- ✅ Pedido pertence a cliente (N:1)
+
 - ✅ Pedido pertence a produto (N:1)
-- ✅ Relacionamentos com soft deletes
-- ✅ Eager loading automático
+
+# Classe específica- ✅ Relacionamentos com soft deletes
+
+docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Feature/CustomerControllerTest.php- ✅ Eager loading automático
+
+```
 
 ### ✅ **Sistema de Email Testado**
 
+## Cobertura dos Testes
+
 #### **PurchaseOrderEmailTest.php**
-- ✅ Mailable pode ser construído
-- ✅ Job é disparado na criação do pedido
-- ✅ Email é enviado para o cliente
-- ✅ Tratamento de erro (cliente sem email)
-- ✅ Conteúdo correto do email
-- ✅ Configuração de retry do job
-- ✅ Múltiplos emails funcionam
+
+### ✅ Funcionalidades Cobertas- ✅ Mailable pode ser construído
+
+- **CRUD completo** - Create, Read, Update, Delete para todos os modelos- ✅ Job é disparado na criação do pedido
+
+- **Validações críticas** - Email único, preço válido, imagem obrigatória- ✅ Email é enviado para o cliente
+
+- **Soft Delete** - Exclusão lógica em todos os modelos- ✅ Tratamento de erro (cliente sem email)
+
+- **Relacionamentos** - Associações entre Customer, Product e PurchaseOrder- ✅ Conteúdo correto do email
+
+- **Sistema de Email** - Dispatch automático e conteúdo correto- ✅ Configuração de retry do job
+
+- **Paginação** - Listagem com controle de páginas- ✅ Múltiplos emails funcionam
+
+- **Filtros** - Busca e filtros nos endpoints
 
 ### ✅ **Soft Delete Testado**
 
-#### **SoftDeleteTest.php**
-- ✅ Todos os modelos implementam soft delete
-- ✅ Registros ficam ocultos em consultas normais
-- ✅ Registros podem ser restaurados
-- ✅ Force delete remove permanentemente
+### 🎯 Pontos Críticos Validados
+
+- **Integridade de dados** - Constraints de banco e validações#### **SoftDeleteTest.php**
+
+- **Business rules** - Regras de negócio essenciais- ✅ Todos os modelos implementam soft delete
+
+- **API endpoints** - Respostas HTTP corretas- ✅ Registros ficam ocultos em consultas normais
+
+- **Email notifications** - Sistema de notificação funcionando- ✅ Registros podem ser restaurados
+
+- **Data persistence** - Persistência e recuperação de dados- ✅ Force delete remove permanentemente
+
 - ✅ Relacionamentos funcionam com soft delete
-- ✅ Consultas específicas (onlyTrashed, withTrashed)
 
-### ✅ **Modelos Testados**
+## Estrutura de Arquivos- ✅ Consultas específicas (onlyTrashed, withTrashed)
 
-#### **ModelTest.php**
-- ✅ Criação com dados válidos
-- ✅ Atributos fillable corretos
-- ✅ Cast de tipos correto
-- ✅ Timestamps automáticos
-- ✅ Traits implementadas (SoftDeletes, HasFactory, FilterableTrait)
-- ✅ Nomes de tabelas corretos
-- ✅ Factories funcionais
 
-## 🏃‍♂️ Como Executar os Testes
 
-### **Executar todos os testes:**
-```bash
-docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit
-```
+```### ✅ **Modelos Testados**
+
+tests/
+
+├── Feature/#### **ModelTest.php**
+
+│   ├── CustomerControllerTest.php    (5 testes)- ✅ Criação com dados válidos
+
+│   ├── ProductControllerTest.php     (5 testes)- ✅ Atributos fillable corretos
+
+│   └── PurchaseOrderControllerTest.php (4 testes)- ✅ Cast de tipos correto
+
+├── Unit/- ✅ Timestamps automáticos
+
+│   └── CoreFunctionalityTest.php     (6 testes)- ✅ Traits implementadas (SoftDeletes, HasFactory, FilterableTrait)
+
+└── TestCase.php                      (Base class)- ✅ Nomes de tabelas corretos
+
+```- ✅ Factories funcionais
+
+
+
+## Notas Importantes## 🏃‍♂️ Como Executar os Testes
+
+
+
+- **Database Migrations**: Usa `DatabaseMigrations` para ambiente limpo### **Executar todos os testes:**
+
+- **Factories**: Utiliza emails únicos para evitar conflitos```bash
+
+- **Soft Delete**: Verifica exclusão lógica sem `assertSoftDeleted()`docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit
+
+- **Email Testing**: Testa dispatch via observer pattern```
+
+- **Relacionamentos**: Valida eager loading automático
 
 ### **Executar testes específicos:**
-```bash
+
+---```bash
+
 # Testes de Feature (HTTP)
-docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Feature/
+
+**Total: 20 testes essenciais** cobrindo todos os pontos críticos da API Pastelaria.docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Feature/
 
 # Testes Unitários
 docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Unit/

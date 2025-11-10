@@ -3,7 +3,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-blue.svg)](https://php.net/)
 [![Lumen](https://img.shields.io/badge/Lumen-10.x-orange.svg)](https://lumen.laravel.com/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-blue.svg)](https://docs.docker.com/compose/)
-[![Tests](https://img.shields.io/badge/Tests-130%2B-green.svg)](#testes)
+[![Tests](https://img.shields.io/badge/Tests-20%20Essential-green.svg)](#testes)
 
 API RESTful para gerenciamento de pedidos de uma pastelaria, desenvolvida com **Lumen** (Laravel micro-framework) seguindo as melhores práticas de desenvolvimento.
 
@@ -24,7 +24,7 @@ Esta API foi desenvolvida como parte de um Back-end Challenge e contempla o gere
 - ✅ **Soft Delete** em todos os modelos
 - ✅ **Relacionamentos** bem estruturados
 - ✅ **Dockerização** completa
-- ✅ **Testes unitários** abrangentes (130+ testes)
+- ✅ **Testes essenciais** otimizados (20 testes críticos)
 
 ## 🏗️ Arquitetura
 
@@ -296,7 +296,17 @@ curl --location 'http://localhost:8080/purchase-orders' \
 
 ## 🧪 Testes
 
-O projeto inclui uma suíte completa de **130+ testes** cobrindo todos os requisitos:
+O projeto possui **20 testes essenciais** otimizados que cobrem todos os pontos críticos da aplicação:
+
+### **Estrutura dos Testes (20 testes):**
+
+#### **🔧 Testes de Feature (14 testes):**
+- **CustomerController** (5 testes): CRUD, validação de email único, paginação, soft delete, filtros
+- **ProductController** (5 testes): CRUD, validação de preço/imagem, paginação, soft delete
+- **PurchaseOrderController** (4 testes): Criação, relacionamentos, validações, soft delete
+
+#### **🧪 Testes Unitários (6 testes):**
+- **CoreFunctionalityTest** (6 testes): Relacionamentos, soft delete, email dispatch, factories, constraints
 
 ### **Executar todos os testes:**
 ```bash
@@ -311,15 +321,21 @@ docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Feature/
 # Testes Unitários
 docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Unit/
 
-# Teste específico
+# Classe específica
 docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit tests/Feature/CustomerControllerTest.php
+
+# Teste específico
+docker exec -t pastelaria-api-php-fpm-1 php vendor/bin/phpunit --filter test_store_creates_customer_with_valid_data
 ```
 
-### **Cobertura de Testes:**
-- ✅ **Controllers:** CRUD completo, validações, filtros
-- ✅ **Modelos:** Estrutura, relacionamentos, soft delete
-- ✅ **Email:** Sistema completo de envio automático
-- ✅ **Validações:** Email único, campos obrigatórios, formatos
+### **Cobertura dos Testes:**
+- ✅ **CRUD Completo:** Create, Read, Update, Delete para todos os modelos
+- ✅ **Validações Críticas:** Email único, preço válido, imagem obrigatória
+- ✅ **Soft Delete:** Exclusão lógica em todos os modelos
+- ✅ **Relacionamentos:** Associações entre Customer, Product e PurchaseOrder
+- ✅ **Sistema de Email:** Dispatch automático e conteúdo correto
+- ✅ **Paginação:** Listagem com controle de páginas
+- ✅ **Filtros:** Busca e filtros nos endpoints
 
 **📊 Veja a documentação completa dos testes em:** [`TESTS_README.md`](TESTS_README.md)
 

@@ -15,7 +15,7 @@ trait FilterableTrait
      * @return Builder
      */
     public function scopeFilter(Builder $query, string $queryString): Builder
-    {        
+    {  
         if ($queryString) {
             parse_str($queryString, $filters);
             
